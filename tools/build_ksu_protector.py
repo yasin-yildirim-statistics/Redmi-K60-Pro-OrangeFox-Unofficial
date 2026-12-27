@@ -11,15 +11,15 @@ sha = hashlib.sha256(IMG_PATH.read_bytes()).hexdigest()
 
 module_prop = """id=socrates_keep_orangefox
 name=Socrates OrangeFox + Auto-OTA KSU Protector
-version=v2.0
-versionCode=2
+version=v3.0
+versionCode=3
 author=Socrates Porting
 description=Keeps OrangeFox R11.3 on recovery_a/b and auto-patches KernelSU-Next + OrangeFox to inactive slot right after A/B OTA updates.
 """
 
 customize_sh = """#!/system/bin/sh
 ui_print "****************************************************"
-ui_print "  Socrates OrangeFox + Auto-OTA KSU Protector v2.0"
+ui_print "  Socrates OrangeFox + Auto-OTA KSU Protector v3.0"
 ui_print "****************************************************"
 ui_print "- Target slots: recovery_a & recovery_b"
 ui_print "- Auto-OTA watcher: patches KernelSU + OrangeFox on inactive slot"
@@ -46,6 +46,7 @@ check_and_restore_slot() {
         log "OK: recovery_${SLOT} already has OrangeFox R11.3"
     else
         log "RESTORE: recovery_${SLOT} mismatch (got $CUR_SHA), flashing OrangeFox..."
+        blockdev --setrw "$BLK" 2>/dev/null
         if dd if="$IMG" of="$BLK" bs=1048576 2>>"$LOG"; then
             sync
             NEW_SHA="$(sha256sum "$BLK" 2>/dev/null | awk '{print $1}')"
@@ -81,7 +82,7 @@ check_and_restore_slot b
                     OTA_DONE=1
                     log "OTA DETECTED: Patching KernelSU-Next to inactive slot..."
                     sleep 3
-                    if /data/adb/ksud boot-patch -u -f >> "$LOG" 2>&1; then
+                    if /data/adb/ksud boot-patch -u -f --kmi android13-5.15 >> "$LOG" 2>&1; then
                         log "OTA SUCCESS: KernelSU-Next patched to inactive slot!"
                     else
                         log "OTA ERROR: ksud boot-patch -u -f failed!"

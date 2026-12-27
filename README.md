@@ -14,6 +14,7 @@ Each iteration is published separately in **[Releases](../../releases)** so you 
 - **`v1.0`** — Clean initial working port (`2026-11-01` patch, English default UI, working touch & `/data` decryption, no extra UI mods).
 - **`v1.1`** — Updated to `2026-12-01` security patch, adds built-in **"Install KernelSU Next after flashing"** checkbox on the ROM install screen, plus `Socrates_Keep_OrangeFox_KSU.zip` (v2.0 Auto-OTA KernelSU-Next & OrangeFox protector module).
 - **`v1.2`** — Updated built-in `/FFiles/KernelSU/KernelSU_Next_Installer.zip` with the latest `ksud` (`android13-5.15` LKM) so both Fox Addons and the ROM-flash checkbox work cleanly on `socrates`.
+- **`v1.3`** — Built-in KernelSU-Next installer now patches **both `init_boot_a` and `init_boot_b`** (fixes A/B slot switch during ROM flash), and includes **`Socrates_Keep_OrangeFox_KSU.zip` v3.0** (`--kmi android13-5.15` + `blockdev --setrw` fix for A/B OTA survival).
 
 ## Installation
 
