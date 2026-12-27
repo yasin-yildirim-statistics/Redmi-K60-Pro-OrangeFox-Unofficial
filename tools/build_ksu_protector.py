@@ -15,6 +15,7 @@ version=v3.0
 versionCode=3
 author=Socrates Porting
 description=Keeps OrangeFox R11.3 on recovery_a/b and auto-patches KernelSU-Next + OrangeFox to inactive slot right after A/B OTA updates.
+updateJson=https://raw.githubusercontent.com/yasin-yildirim-statistics/Redmi-K60-Pro-OrangeFox-Unofficial/main/update.json
 """
 
 customize_sh = """#!/system/bin/sh
