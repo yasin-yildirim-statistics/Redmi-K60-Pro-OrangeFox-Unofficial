@@ -32,3 +32,6 @@ fastboot reboot recovery
 Or flash `*_flashable.zip` from recovery (writes both `recovery_a` and `recovery_b`).
 
 Build scripts are in `tools/`.
+
+## More Redmi K60 Pro Mods
+- **All Redmi K60 Pro (`socrates`) Mods Hub:** [Ryuketh-Redmi-K60-Pro-Mods](https://github.com/yasin-yildirim-statistics/Ryuketh-Redmi-K60-Pro-Mods)
