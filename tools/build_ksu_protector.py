@@ -11,8 +11,8 @@ sha = hashlib.sha256(IMG_PATH.read_bytes()).hexdigest()
 
 module_prop = """id=socrates_keep_orangefox
 name=Socrates OrangeFox + Auto-OTA KSU Protector
-version=v3.0
-versionCode=3
+version=v3.1
+versionCode=4
 author=Socrates Porting
 description=Keeps OrangeFox R11.3 on recovery_a/b and auto-patches KernelSU-Next + OrangeFox to inactive slot right after A/B OTA updates.
 updateJson=https://raw.githubusercontent.com/yasin-yildirim-statistics/Redmi-K60-Pro-OrangeFox-Unofficial/main/update.json
@@ -20,7 +20,7 @@ updateJson=https://raw.githubusercontent.com/yasin-yildirim-statistics/Redmi-K60
 
 customize_sh = """#!/system/bin/sh
 ui_print "****************************************************"
-ui_print "  Socrates OrangeFox + Auto-OTA KSU Protector v3.0"
+ui_print "  Socrates OrangeFox + Auto-OTA KSU Protector v3.1"
 ui_print "****************************************************"
 ui_print "- Target slots: recovery_a & recovery_b"
 ui_print "- Auto-OTA watcher: patches KernelSU + OrangeFox on inactive slot"
@@ -127,4 +127,4 @@ with zipfile.ZipFile(ZIP_PATH, "w", compression=zipfile.ZIP_STORED) as zf:
     zf.writestr("orangefox.sha256", sha + "\n")
     zf.write(IMG_PATH, "orangefox.img")
 
-print(f"BUILT v2.0: {ZIP_PATH} (SHA={sha})")
+print(f"BUILT v3.1: {ZIP_PATH} (SHA={sha})")

@@ -18,14 +18,15 @@ Pick whichever version fits what you need from [Releases](../../releases):
 - `v1.1` — `2026-12-01` patch, added "Install KernelSU Next after flashing" checkbox on the flash screen + KSU OTA protector module
 - `v1.2` — Updated built-in `KernelSU_Next_Installer.zip` with latest `ksud` (`android13-5.15`)
 - `v1.3` — Built-in KernelSU-Next installer now patches both A and B slots; KSU OTA protector updated to v3.0 (`--kmi android13-5.15` + `blockdev --setrw` fix)
+- `v1.4` — Updated built-in KernelSU-Next installer to **v3.5.0** (`ksud` + `android13-5.15_kernelsu.ko`, dual-slot A+B); KSU OTA protector updated to v3.1 with OrangeFox v1.4 image
 
 ## Install
 
 Fastboot:
 ```bash
-fastboot flash recovery_a OrangeFox_R11.3_socrates_LOS24_v1.3.img
+fastboot flash recovery_a OrangeFox_R11.3_socrates_LOS24_v1.4.img
 fastboot reboot bootloader
-fastboot flash recovery_b OrangeFox_R11.3_socrates_LOS24_v1.3.img
+fastboot flash recovery_b OrangeFox_R11.3_socrates_LOS24_v1.4.img
 fastboot reboot recovery
 ```
 
